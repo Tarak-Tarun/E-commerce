@@ -1,0 +1,1022 @@
+2026-05-18 06:58:02,331 - app.main - INFO - Rate limiting enabled: 100 requests/minute
+2026-05-18 06:58:02,390 - app.main - INFO - Starting E-Commerce API...
+2026-05-18 06:58:02,390 - app.main - INFO - Environment: Development
+2026-05-18 06:58:02,391 - app.main - INFO - Initializing database...
+2026-05-18 06:58:08,478 - app.db.database - INFO - Database tables created successfully
+2026-05-18 06:58:08,480 - app.db.database - ERROR - Database connection check failed: Textual SQL expression 'SELECT 1' should be explicitly declared as text('SELECT 1')
+2026-05-18 06:58:08,480 - app.main - ERROR - Database connection check failed
+2026-05-18 06:58:08,482 - app.main - INFO - Initializing Redis...
+2026-05-18 06:58:08,487 - app.db.redis - INFO - Redis connection established successfully
+2026-05-18 06:58:08,487 - app.main - INFO - Redis initialization complete
+2026-05-18 06:58:08,488 - app.main - INFO - E-Commerce API startup complete
+2026-05-18 06:59:34,661 - app.api.middleware.logging - INFO - Request started: OPTIONS /api/auth/login
+2026-05-18 06:59:34,664 - app.api.middleware.logging - INFO - Request completed: OPTIONS /api/auth/login - Status: 200 - Duration: 0.002s
+2026-05-18 06:59:34,671 - app.api.middleware.logging - INFO - Request started: POST /api/auth/login
+2026-05-18 06:59:36,188 - app.db.database - ERROR - Database session error: 401: Invalid email or password
+Traceback (most recent call last):
+  File "/app/app/db/database.py", line 53, in get_db
+    yield session
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 299, in app
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 294, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 191, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/api/routes/auth.py", line 81, in login
+    raise HTTPException(
+fastapi.exceptions.HTTPException: 401: Invalid email or password
+2026-05-18 06:59:36,210 - app.api.middleware.logging - INFO - Request completed: POST /api/auth/login - Status: 401 - Duration: 1.539s
+2026-05-18 06:59:37,225 - app.api.middleware.logging - INFO - Request started: POST /api/auth/login
+2026-05-18 06:59:38,278 - app.db.database - ERROR - Database session error: 401: Invalid email or password
+Traceback (most recent call last):
+  File "/app/app/db/database.py", line 53, in get_db
+    yield session
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 299, in app
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 294, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 191, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/api/routes/auth.py", line 81, in login
+    raise HTTPException(
+fastapi.exceptions.HTTPException: 401: Invalid email or password
+2026-05-18 06:59:38,287 - app.api.middleware.logging - INFO - Request completed: POST /api/auth/login - Status: 401 - Duration: 1.062s
+2026-05-18 07:00:56,217 - app.api.middleware.logging - INFO - Request started: OPTIONS /api/auth/register
+2026-05-18 07:00:56,220 - app.api.middleware.logging - INFO - Request completed: OPTIONS /api/auth/register - Status: 200 - Duration: 0.003s
+2026-05-18 07:00:56,228 - app.api.middleware.logging - INFO - Request started: POST /api/auth/register
+2026-05-18 07:00:58,630 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2026-05-18 07:00:58,964 - app.db.database - ERROR - Database session error: 400: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+Traceback (most recent call last):
+  File "/app/app/api/routes/auth.py", line 33, in register
+    user = await AuthService.register_user(db, user_data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/services/auth.py", line 52, in register_user
+    hashed_password=hash_password(user_data.password),
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/core/security.py", line 13, in hash_password
+    return pwd_context.hash(password)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/context.py", line 2258, in hash
+    return record.hash(secret, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 779, in hash
+    self.checksum = self._calc_checksum(secret)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 591, in _calc_checksum
+    self._stub_requires_backend()
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2254, in _stub_requires_backend
+    cls.set_backend()
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2156, in set_backend
+    return owner.set_backend(name, dryrun=dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2163, in set_backend
+    return cls.set_backend(name, dryrun=dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2188, in set_backend
+    cls._set_backend(name, dryrun)
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2311, in _set_backend
+    super(SubclassBackendMixin, cls)._set_backend(name, dryrun)
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2224, in _set_backend
+    ok = loader(**kwds)
+         ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 626, in _load_backend_mixin
+    return mixin_cls._finalize_backend_mixin(name, dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 421, in _finalize_backend_mixin
+    if detect_wrap_bug(IDENT_2A):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 380, in detect_wrap_bug
+    if verify(secret, bug_hash):
+       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 792, in verify
+    return consteq(self._calc_checksum(secret), chk)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 655, in _calc_checksum
+    hash = _bcrypt.hashpw(secret, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/app/db/database.py", line 53, in get_db
+    yield session
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 299, in app
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 294, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 191, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/api/routes/auth.py", line 40, in register
+    raise HTTPException(
+fastapi.exceptions.HTTPException: 400: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+2026-05-18 07:00:58,995 - app.api.middleware.logging - INFO - Request completed: POST /api/auth/register - Status: 400 - Duration: 2.767s
+2026-05-18 07:01:00,007 - app.api.middleware.logging - INFO - Request started: POST /api/auth/register
+2026-05-18 07:01:00,940 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2026-05-18 07:01:01,080 - app.db.database - ERROR - Database session error: 400: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+Traceback (most recent call last):
+  File "/app/app/api/routes/auth.py", line 33, in register
+    user = await AuthService.register_user(db, user_data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/services/auth.py", line 52, in register_user
+    hashed_password=hash_password(user_data.password),
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/core/security.py", line 13, in hash_password
+    return pwd_context.hash(password)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/context.py", line 2258, in hash
+    return record.hash(secret, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 779, in hash
+    self.checksum = self._calc_checksum(secret)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 591, in _calc_checksum
+    self._stub_requires_backend()
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2254, in _stub_requires_backend
+    cls.set_backend()
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2156, in set_backend
+    return owner.set_backend(name, dryrun=dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2163, in set_backend
+    return cls.set_backend(name, dryrun=dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2188, in set_backend
+    cls._set_backend(name, dryrun)
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2311, in _set_backend
+    super(SubclassBackendMixin, cls)._set_backend(name, dryrun)
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2224, in _set_backend
+    ok = loader(**kwds)
+         ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 626, in _load_backend_mixin
+    return mixin_cls._finalize_backend_mixin(name, dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 421, in _finalize_backend_mixin
+    if detect_wrap_bug(IDENT_2A):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 380, in detect_wrap_bug
+    if verify(secret, bug_hash):
+       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 792, in verify
+    return consteq(self._calc_checksum(secret), chk)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 655, in _calc_checksum
+    hash = _bcrypt.hashpw(secret, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/app/db/database.py", line 53, in get_db
+    yield session
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 299, in app
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 294, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 191, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/api/routes/auth.py", line 40, in register
+    raise HTTPException(
+fastapi.exceptions.HTTPException: 400: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+2026-05-18 07:01:01,097 - app.api.middleware.logging - INFO - Request completed: POST /api/auth/register - Status: 400 - Duration: 1.090s
+2026-05-18 07:01:04,751 - app.api.middleware.logging - INFO - Request started: POST /api/auth/register
+2026-05-18 07:01:05,741 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2026-05-18 07:01:05,878 - app.db.database - ERROR - Database session error: 400: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+Traceback (most recent call last):
+  File "/app/app/api/routes/auth.py", line 33, in register
+    user = await AuthService.register_user(db, user_data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/services/auth.py", line 52, in register_user
+    hashed_password=hash_password(user_data.password),
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/core/security.py", line 13, in hash_password
+    return pwd_context.hash(password)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/context.py", line 2258, in hash
+    return record.hash(secret, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 779, in hash
+    self.checksum = self._calc_checksum(secret)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 591, in _calc_checksum
+    self._stub_requires_backend()
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2254, in _stub_requires_backend
+    cls.set_backend()
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2156, in set_backend
+    return owner.set_backend(name, dryrun=dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2163, in set_backend
+    return cls.set_backend(name, dryrun=dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2188, in set_backend
+    cls._set_backend(name, dryrun)
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2311, in _set_backend
+    super(SubclassBackendMixin, cls)._set_backend(name, dryrun)
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2224, in _set_backend
+    ok = loader(**kwds)
+         ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 626, in _load_backend_mixin
+    return mixin_cls._finalize_backend_mixin(name, dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 421, in _finalize_backend_mixin
+    if detect_wrap_bug(IDENT_2A):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 380, in detect_wrap_bug
+    if verify(secret, bug_hash):
+       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 792, in verify
+    return consteq(self._calc_checksum(secret), chk)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 655, in _calc_checksum
+    hash = _bcrypt.hashpw(secret, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/app/db/database.py", line 53, in get_db
+    yield session
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 299, in app
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 294, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 191, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/api/routes/auth.py", line 40, in register
+    raise HTTPException(
+fastapi.exceptions.HTTPException: 400: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+2026-05-18 07:01:05,895 - app.api.middleware.logging - INFO - Request completed: POST /api/auth/register - Status: 400 - Duration: 1.144s
+2026-05-18 07:01:06,906 - app.api.middleware.logging - INFO - Request started: POST /api/auth/register
+2026-05-18 07:01:07,801 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2026-05-18 07:01:07,939 - app.db.database - ERROR - Database session error: 400: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+Traceback (most recent call last):
+  File "/app/app/api/routes/auth.py", line 33, in register
+    user = await AuthService.register_user(db, user_data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/services/auth.py", line 52, in register_user
+    hashed_password=hash_password(user_data.password),
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/core/security.py", line 13, in hash_password
+    return pwd_context.hash(password)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/context.py", line 2258, in hash
+    return record.hash(secret, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 779, in hash
+    self.checksum = self._calc_checksum(secret)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 591, in _calc_checksum
+    self._stub_requires_backend()
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2254, in _stub_requires_backend
+    cls.set_backend()
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2156, in set_backend
+    return owner.set_backend(name, dryrun=dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2163, in set_backend
+    return cls.set_backend(name, dryrun=dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2188, in set_backend
+    cls._set_backend(name, dryrun)
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2311, in _set_backend
+    super(SubclassBackendMixin, cls)._set_backend(name, dryrun)
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2224, in _set_backend
+    ok = loader(**kwds)
+         ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 626, in _load_backend_mixin
+    return mixin_cls._finalize_backend_mixin(name, dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 421, in _finalize_backend_mixin
+    if detect_wrap_bug(IDENT_2A):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 380, in detect_wrap_bug
+    if verify(secret, bug_hash):
+       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 792, in verify
+    return consteq(self._calc_checksum(secret), chk)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 655, in _calc_checksum
+    hash = _bcrypt.hashpw(secret, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/app/db/database.py", line 53, in get_db
+    yield session
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 299, in app
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 294, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 191, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/api/routes/auth.py", line 40, in register
+    raise HTTPException(
+fastapi.exceptions.HTTPException: 400: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+2026-05-18 07:01:07,957 - app.api.middleware.logging - INFO - Request completed: POST /api/auth/register - Status: 400 - Duration: 1.052s
+2026-05-18 07:01:46,046 - app.api.middleware.logging - INFO - Request started: POST /api/auth/register
+2026-05-18 07:01:46,868 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2026-05-18 07:01:46,998 - app.db.database - ERROR - Database session error: 400: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+Traceback (most recent call last):
+  File "/app/app/api/routes/auth.py", line 33, in register
+    user = await AuthService.register_user(db, user_data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/services/auth.py", line 52, in register_user
+    hashed_password=hash_password(user_data.password),
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/core/security.py", line 13, in hash_password
+    return pwd_context.hash(password)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/context.py", line 2258, in hash
+    return record.hash(secret, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 779, in hash
+    self.checksum = self._calc_checksum(secret)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 591, in _calc_checksum
+    self._stub_requires_backend()
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2254, in _stub_requires_backend
+    cls.set_backend()
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2156, in set_backend
+    return owner.set_backend(name, dryrun=dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2163, in set_backend
+    return cls.set_backend(name, dryrun=dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2188, in set_backend
+    cls._set_backend(name, dryrun)
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2311, in _set_backend
+    super(SubclassBackendMixin, cls)._set_backend(name, dryrun)
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2224, in _set_backend
+    ok = loader(**kwds)
+         ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 626, in _load_backend_mixin
+    return mixin_cls._finalize_backend_mixin(name, dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 421, in _finalize_backend_mixin
+    if detect_wrap_bug(IDENT_2A):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 380, in detect_wrap_bug
+    if verify(secret, bug_hash):
+       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 792, in verify
+    return consteq(self._calc_checksum(secret), chk)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 655, in _calc_checksum
+    hash = _bcrypt.hashpw(secret, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/app/db/database.py", line 53, in get_db
+    yield session
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 299, in app
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 294, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 191, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/api/routes/auth.py", line 40, in register
+    raise HTTPException(
+fastapi.exceptions.HTTPException: 400: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+2026-05-18 07:01:47,016 - app.api.middleware.logging - INFO - Request completed: POST /api/auth/register - Status: 400 - Duration: 0.970s
+2026-05-18 07:01:48,032 - app.api.middleware.logging - INFO - Request started: POST /api/auth/register
+2026-05-18 07:01:48,925 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2026-05-18 07:01:49,051 - app.db.database - ERROR - Database session error: 400: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+Traceback (most recent call last):
+  File "/app/app/api/routes/auth.py", line 33, in register
+    user = await AuthService.register_user(db, user_data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/services/auth.py", line 52, in register_user
+    hashed_password=hash_password(user_data.password),
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/core/security.py", line 13, in hash_password
+    return pwd_context.hash(password)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/context.py", line 2258, in hash
+    return record.hash(secret, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 779, in hash
+    self.checksum = self._calc_checksum(secret)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 591, in _calc_checksum
+    self._stub_requires_backend()
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2254, in _stub_requires_backend
+    cls.set_backend()
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2156, in set_backend
+    return owner.set_backend(name, dryrun=dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2163, in set_backend
+    return cls.set_backend(name, dryrun=dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2188, in set_backend
+    cls._set_backend(name, dryrun)
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2311, in _set_backend
+    super(SubclassBackendMixin, cls)._set_backend(name, dryrun)
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2224, in _set_backend
+    ok = loader(**kwds)
+         ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 626, in _load_backend_mixin
+    return mixin_cls._finalize_backend_mixin(name, dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 421, in _finalize_backend_mixin
+    if detect_wrap_bug(IDENT_2A):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 380, in detect_wrap_bug
+    if verify(secret, bug_hash):
+       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 792, in verify
+    return consteq(self._calc_checksum(secret), chk)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 655, in _calc_checksum
+    hash = _bcrypt.hashpw(secret, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/app/db/database.py", line 53, in get_db
+    yield session
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 299, in app
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 294, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 191, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/api/routes/auth.py", line 40, in register
+    raise HTTPException(
+fastapi.exceptions.HTTPException: 400: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+2026-05-18 07:01:49,067 - app.api.middleware.logging - INFO - Request completed: POST /api/auth/register - Status: 400 - Duration: 1.035s
+2026-05-18 07:09:53,245 - app.main - INFO - Shutting down E-Commerce API...
+2026-05-18 07:09:53,247 - app.db.redis - INFO - Redis connection closed
+2026-05-18 07:09:53,247 - app.main - INFO - Application shutdown complete
+2026-05-18 07:10:08,810 - app.db.database - INFO - Connecting to database at: postgresql+asyncpg://postgres.pwqobsyzywawvfeywnjd:****@aws-1-ap-northeast-1.pooler.supabase.com:6543/postgres?ssl=require
+2026-05-18 07:10:09,859 - app.main - INFO - Rate limiting enabled: 100 requests/minute
+2026-05-18 07:10:09,938 - app.main - INFO - Starting E-Commerce API...
+2026-05-18 07:10:09,939 - app.main - INFO - Environment: Development
+2026-05-18 07:10:09,940 - app.main - INFO - Initializing database...
+2026-05-18 07:10:16,808 - app.db.database - INFO - Database tables created successfully
+2026-05-18 07:10:16,809 - app.db.database - ERROR - Database connection check failed: Textual SQL expression 'SELECT 1' should be explicitly declared as text('SELECT 1')
+2026-05-18 07:10:16,810 - app.main - ERROR - Database connection check failed
+2026-05-18 07:10:16,811 - app.main - INFO - Initializing Redis...
+2026-05-18 07:10:16,816 - app.db.redis - INFO - Redis connection established successfully
+2026-05-18 07:10:16,817 - app.main - INFO - Redis initialization complete
+2026-05-18 07:10:16,817 - app.main - INFO - E-Commerce API startup complete
+2026-05-18 07:10:43,299 - app.api.middleware.logging - INFO - Request started: POST /api/auth/register
+2026-05-18 07:10:43,306 - app.api.routes.auth - INFO - Registration attempt for email: niki@gmail.co
+2026-05-18 07:10:44,784 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2026-05-18 07:10:44,793 - app.core.security - ERROR - Password hashing error: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+Traceback (most recent call last):
+  File "/app/app/core/security.py", line 36, in hash_password
+    return pwd_context.hash(password)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/context.py", line 2258, in hash
+    return record.hash(secret, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 779, in hash
+    self.checksum = self._calc_checksum(secret)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 591, in _calc_checksum
+    self._stub_requires_backend()
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2254, in _stub_requires_backend
+    cls.set_backend()
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2156, in set_backend
+    return owner.set_backend(name, dryrun=dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2163, in set_backend
+    return cls.set_backend(name, dryrun=dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2188, in set_backend
+    cls._set_backend(name, dryrun)
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2311, in _set_backend
+    super(SubclassBackendMixin, cls)._set_backend(name, dryrun)
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2224, in _set_backend
+    ok = loader(**kwds)
+         ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 626, in _load_backend_mixin
+    return mixin_cls._finalize_backend_mixin(name, dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 421, in _finalize_backend_mixin
+    if detect_wrap_bug(IDENT_2A):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 380, in detect_wrap_bug
+    if verify(secret, bug_hash):
+       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 792, in verify
+    return consteq(self._calc_checksum(secret), chk)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 655, in _calc_checksum
+    hash = _bcrypt.hashpw(secret, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+2026-05-18 07:10:44,804 - app.services.auth - ERROR - Password hashing failed: Failed to hash password: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+Traceback (most recent call last):
+  File "/app/app/core/security.py", line 36, in hash_password
+    return pwd_context.hash(password)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/context.py", line 2258, in hash
+    return record.hash(secret, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 779, in hash
+    self.checksum = self._calc_checksum(secret)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 591, in _calc_checksum
+    self._stub_requires_backend()
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2254, in _stub_requires_backend
+    cls.set_backend()
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2156, in set_backend
+    return owner.set_backend(name, dryrun=dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2163, in set_backend
+    return cls.set_backend(name, dryrun=dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2188, in set_backend
+    cls._set_backend(name, dryrun)
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2311, in _set_backend
+    super(SubclassBackendMixin, cls)._set_backend(name, dryrun)
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2224, in _set_backend
+    ok = loader(**kwds)
+         ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 626, in _load_backend_mixin
+    return mixin_cls._finalize_backend_mixin(name, dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 421, in _finalize_backend_mixin
+    if detect_wrap_bug(IDENT_2A):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 380, in detect_wrap_bug
+    if verify(secret, bug_hash):
+       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 792, in verify
+    return consteq(self._calc_checksum(secret), chk)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 655, in _calc_checksum
+    hash = _bcrypt.hashpw(secret, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/app/services/auth.py", line 68, in register_user
+    hashed_pwd = hash_password(plain_password)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/core/security.py", line 39, in hash_password
+    raise ValueError(f"Failed to hash password: {str(e)}")
+ValueError: Failed to hash password: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+2026-05-18 07:10:44,951 - app.api.routes.auth - WARNING - Registration validation error: Password hashing failed: Failed to hash password: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+2026-05-18 07:10:44,952 - app.db.database - ERROR - Database session error: 400: Password hashing failed: Failed to hash password: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+Traceback (most recent call last):
+  File "/app/app/core/security.py", line 36, in hash_password
+    return pwd_context.hash(password)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/context.py", line 2258, in hash
+    return record.hash(secret, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 779, in hash
+    self.checksum = self._calc_checksum(secret)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 591, in _calc_checksum
+    self._stub_requires_backend()
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2254, in _stub_requires_backend
+    cls.set_backend()
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2156, in set_backend
+    return owner.set_backend(name, dryrun=dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2163, in set_backend
+    return cls.set_backend(name, dryrun=dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2188, in set_backend
+    cls._set_backend(name, dryrun)
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2311, in _set_backend
+    super(SubclassBackendMixin, cls)._set_backend(name, dryrun)
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2224, in _set_backend
+    ok = loader(**kwds)
+         ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 626, in _load_backend_mixin
+    return mixin_cls._finalize_backend_mixin(name, dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 421, in _finalize_backend_mixin
+    if detect_wrap_bug(IDENT_2A):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 380, in detect_wrap_bug
+    if verify(secret, bug_hash):
+       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 792, in verify
+    return consteq(self._calc_checksum(secret), chk)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 655, in _calc_checksum
+    hash = _bcrypt.hashpw(secret, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/app/services/auth.py", line 68, in register_user
+    hashed_pwd = hash_password(plain_password)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/core/security.py", line 39, in hash_password
+    raise ValueError(f"Failed to hash password: {str(e)}")
+ValueError: Failed to hash password: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/app/api/routes/auth.py", line 40, in register
+    user = await AuthService.register_user(db, user_data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/services/auth.py", line 71, in register_user
+    raise ValueError(f"Password hashing failed: {str(e)}")
+ValueError: Password hashing failed: Failed to hash password: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/app/db/database.py", line 53, in get_db
+    yield session
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 299, in app
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 294, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 191, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/api/routes/auth.py", line 51, in register
+    raise HTTPException(
+fastapi.exceptions.HTTPException: 400: Password hashing failed: Failed to hash password: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+2026-05-18 07:10:44,989 - app.api.middleware.logging - INFO - Request completed: POST /api/auth/register - Status: 400 - Duration: 1.690s
+2026-05-18 07:10:46,001 - app.api.middleware.logging - INFO - Request started: POST /api/auth/register
+2026-05-18 07:10:46,004 - app.api.routes.auth - INFO - Registration attempt for email: niki@gmail.co
+2026-05-18 07:10:46,917 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2026-05-18 07:10:46,928 - app.core.security - ERROR - Password hashing error: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+Traceback (most recent call last):
+  File "/app/app/core/security.py", line 36, in hash_password
+    return pwd_context.hash(password)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/context.py", line 2258, in hash
+    return record.hash(secret, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 779, in hash
+    self.checksum = self._calc_checksum(secret)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 591, in _calc_checksum
+    self._stub_requires_backend()
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2254, in _stub_requires_backend
+    cls.set_backend()
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2156, in set_backend
+    return owner.set_backend(name, dryrun=dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2163, in set_backend
+    return cls.set_backend(name, dryrun=dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2188, in set_backend
+    cls._set_backend(name, dryrun)
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2311, in _set_backend
+    super(SubclassBackendMixin, cls)._set_backend(name, dryrun)
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2224, in _set_backend
+    ok = loader(**kwds)
+         ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 626, in _load_backend_mixin
+    return mixin_cls._finalize_backend_mixin(name, dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 421, in _finalize_backend_mixin
+    if detect_wrap_bug(IDENT_2A):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 380, in detect_wrap_bug
+    if verify(secret, bug_hash):
+       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 792, in verify
+    return consteq(self._calc_checksum(secret), chk)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 655, in _calc_checksum
+    hash = _bcrypt.hashpw(secret, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+2026-05-18 07:10:46,934 - app.services.auth - ERROR - Password hashing failed: Failed to hash password: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+Traceback (most recent call last):
+  File "/app/app/core/security.py", line 36, in hash_password
+    return pwd_context.hash(password)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/context.py", line 2258, in hash
+    return record.hash(secret, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 779, in hash
+    self.checksum = self._calc_checksum(secret)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 591, in _calc_checksum
+    self._stub_requires_backend()
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2254, in _stub_requires_backend
+    cls.set_backend()
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2156, in set_backend
+    return owner.set_backend(name, dryrun=dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2163, in set_backend
+    return cls.set_backend(name, dryrun=dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2188, in set_backend
+    cls._set_backend(name, dryrun)
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2311, in _set_backend
+    super(SubclassBackendMixin, cls)._set_backend(name, dryrun)
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2224, in _set_backend
+    ok = loader(**kwds)
+         ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 626, in _load_backend_mixin
+    return mixin_cls._finalize_backend_mixin(name, dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 421, in _finalize_backend_mixin
+    if detect_wrap_bug(IDENT_2A):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 380, in detect_wrap_bug
+    if verify(secret, bug_hash):
+       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 792, in verify
+    return consteq(self._calc_checksum(secret), chk)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 655, in _calc_checksum
+    hash = _bcrypt.hashpw(secret, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/app/services/auth.py", line 68, in register_user
+    hashed_pwd = hash_password(plain_password)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/core/security.py", line 39, in hash_password
+    raise ValueError(f"Failed to hash password: {str(e)}")
+ValueError: Failed to hash password: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+2026-05-18 07:10:47,074 - app.api.routes.auth - WARNING - Registration validation error: Password hashing failed: Failed to hash password: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+2026-05-18 07:10:47,075 - app.db.database - ERROR - Database session error: 400: Password hashing failed: Failed to hash password: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+Traceback (most recent call last):
+  File "/app/app/core/security.py", line 36, in hash_password
+    return pwd_context.hash(password)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/context.py", line 2258, in hash
+    return record.hash(secret, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 779, in hash
+    self.checksum = self._calc_checksum(secret)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 591, in _calc_checksum
+    self._stub_requires_backend()
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2254, in _stub_requires_backend
+    cls.set_backend()
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2156, in set_backend
+    return owner.set_backend(name, dryrun=dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2163, in set_backend
+    return cls.set_backend(name, dryrun=dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2188, in set_backend
+    cls._set_backend(name, dryrun)
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2311, in _set_backend
+    super(SubclassBackendMixin, cls)._set_backend(name, dryrun)
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 2224, in _set_backend
+    ok = loader(**kwds)
+         ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 626, in _load_backend_mixin
+    return mixin_cls._finalize_backend_mixin(name, dryrun)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 421, in _finalize_backend_mixin
+    if detect_wrap_bug(IDENT_2A):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 380, in detect_wrap_bug
+    if verify(secret, bug_hash):
+       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/utils/handlers.py", line 792, in verify
+    return consteq(self._calc_checksum(secret), chk)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 655, in _calc_checksum
+    hash = _bcrypt.hashpw(secret, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/app/services/auth.py", line 68, in register_user
+    hashed_pwd = hash_password(plain_password)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/core/security.py", line 39, in hash_password
+    raise ValueError(f"Failed to hash password: {str(e)}")
+ValueError: Failed to hash password: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/app/api/routes/auth.py", line 40, in register
+    user = await AuthService.register_user(db, user_data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/services/auth.py", line 71, in register_user
+    raise ValueError(f"Password hashing failed: {str(e)}")
+ValueError: Password hashing failed: Failed to hash password: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/app/db/database.py", line 53, in get_db
+    yield session
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 299, in app
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 294, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 191, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/api/routes/auth.py", line 51, in register
+    raise HTTPException(
+fastapi.exceptions.HTTPException: 400: Password hashing failed: Failed to hash password: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+2026-05-18 07:10:47,100 - app.api.middleware.logging - INFO - Request completed: POST /api/auth/register - Status: 400 - Duration: 1.099s
+2026-05-18 12:44:13,454 - app.db.database - INFO - Connecting to database at: postgresql+asyncpg://postgres.pwqobsyzywawvfeywnjd:****@aws-1-ap-northeast-1.pooler.supabase.com:6543/postgres?ssl=require
+2026-05-18 12:44:14,042 - app.main - INFO - Rate limiting enabled: 100 requests/minute
+2026-05-18 12:44:14,080 - app.main - INFO - Starting E-Commerce API...
+2026-05-18 12:44:14,080 - app.main - INFO - Environment: Development
+2026-05-18 12:44:14,081 - app.main - INFO - Initializing database...
+2026-05-18 12:44:18,308 - app.db.database - INFO - Database tables created successfully
+2026-05-18 12:44:18,310 - app.db.database - ERROR - Database connection check failed: Textual SQL expression 'SELECT 1' should be explicitly declared as text('SELECT 1')
+2026-05-18 12:44:18,310 - app.main - ERROR - Database connection check failed
+2026-05-18 12:44:18,310 - app.main - INFO - Initializing Redis...
+2026-05-18 12:44:18,319 - app.db.redis - INFO - Redis connection established successfully
+2026-05-18 12:44:18,319 - app.main - INFO - Redis initialization complete
+2026-05-18 12:44:18,319 - app.main - INFO - E-Commerce API startup complete
+2026-05-18 07:20:13,048 - app.main - INFO - Shutting down E-Commerce API...
+2026-05-18 07:20:13,050 - app.db.redis - INFO - Redis connection closed
+2026-05-18 07:20:13,051 - app.main - INFO - Application shutdown complete
+2026-05-18 07:22:09,602 - app.db.database - INFO - Connecting to database at: postgresql+asyncpg://postgres.pwqobsyzywawvfeywnjd:****@aws-1-ap-northeast-1.pooler.supabase.com:6543/postgres?ssl=require
+2026-05-18 07:22:10,520 - app.main - INFO - Rate limiting enabled: 100 requests/minute
+2026-05-18 07:22:10,577 - app.main - INFO - Starting E-Commerce API...
+2026-05-18 07:22:10,578 - app.main - INFO - Environment: Development
+2026-05-18 07:22:10,579 - app.main - INFO - Initializing database...
+2026-05-18 07:22:15,510 - app.db.database - INFO - Database tables created successfully
+2026-05-18 07:22:15,512 - app.db.database - ERROR - Database connection check failed: Textual SQL expression 'SELECT 1' should be explicitly declared as text('SELECT 1')
+2026-05-18 07:22:15,512 - app.main - ERROR - Database connection check failed
+2026-05-18 07:22:15,513 - app.main - INFO - Initializing Redis...
+2026-05-18 07:22:15,516 - app.db.redis - INFO - Redis connection established successfully
+2026-05-18 07:22:15,517 - app.main - INFO - Redis initialization complete
+2026-05-18 07:22:15,517 - app.main - INFO - E-Commerce API startup complete
+2026-05-18 12:52:36,065 - app.main - INFO - Shutting down E-Commerce API...
+2026-05-18 12:52:36,066 - app.db.redis - INFO - Redis connection closed
+2026-05-18 12:52:36,066 - app.main - INFO - Application shutdown complete
+2026-05-18 12:52:37,609 - app.db.database - INFO - Connecting to database at: postgresql+asyncpg://postgres.pwqobsyzywawvfeywnjd:****@aws-1-ap-northeast-1.pooler.supabase.com:6543/postgres?ssl=require
+2026-05-18 12:52:38,007 - app.main - INFO - Rate limiting enabled: 100 requests/minute
+2026-05-18 12:52:38,046 - app.main - INFO - Starting E-Commerce API...
+2026-05-18 12:52:38,046 - app.main - INFO - Environment: Development
+2026-05-18 12:52:38,047 - app.main - INFO - Initializing database...
+2026-05-18 12:52:43,289 - app.db.database - INFO - Database tables created successfully
+2026-05-18 12:52:43,290 - app.db.database - ERROR - Database connection check failed: Textual SQL expression 'SELECT 1' should be explicitly declared as text('SELECT 1')
+2026-05-18 12:52:43,290 - app.main - ERROR - Database connection check failed
+2026-05-18 12:52:43,291 - app.main - INFO - Initializing Redis...
+2026-05-18 12:52:43,297 - app.db.redis - INFO - Redis connection established successfully
+2026-05-18 12:52:43,298 - app.main - INFO - Redis initialization complete
+2026-05-18 12:52:43,298 - app.main - INFO - E-Commerce API startup complete
+2026-05-18 07:23:08,117 - app.api.middleware.logging - INFO - Request started: POST /api/auth/register
+2026-05-18 07:23:08,124 - app.db.database - ERROR - Database session error: [{'type': 'missing', 'loc': ('body', 'name'), 'msg': 'Field required', 'input': {'email': 'testuser_8682337757743780650@example.com', 'password': 'admin123', 'full_name': 'Test User', 'role': 'customer'}, 'url': 'https://errors.pydantic.dev/2.6/v/missing'}, {'type': 'value_error', 'loc': ('body', 'role'), 'msg': 'Value error, Role must be one of: user, seller, admin', 'input': 'customer', 'ctx': {'error': ValueError('Role must be one of: user, seller, admin')}, 'url': 'https://errors.pydantic.dev/2.6/v/value_error'}]
+Traceback (most recent call last):
+  File "/app/app/db/database.py", line 53, in get_db
+    yield session
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 291, in app
+    raise validation_error
+fastapi.exceptions.RequestValidationError: [{'type': 'missing', 'loc': ('body', 'name'), 'msg': 'Field required', 'input': {'email': 'testuser_8682337757743780650@example.com', 'password': 'admin123', 'full_name': 'Test User', 'role': 'customer'}, 'url': 'https://errors.pydantic.dev/2.6/v/missing'}, {'type': 'value_error', 'loc': ('body', 'role'), 'msg': 'Value error, Role must be one of: user, seller, admin', 'input': 'customer', 'ctx': {'error': ValueError('Role must be one of: user, seller, admin')}, 'url': 'https://errors.pydantic.dev/2.6/v/value_error'}]
+2026-05-18 07:23:08,134 - app.api.middleware.logging - INFO - Request completed: POST /api/auth/register - Status: 422 - Duration: 0.017s
+2026-05-18 07:23:32,538 - app.api.middleware.logging - INFO - Request started: POST /api/auth/register
+2026-05-18 07:23:32,541 - app.api.routes.auth - INFO - Registration attempt for email: testuser_-211018462866632011@example.com
+2026-05-18 07:23:35,366 - app.services.auth - INFO - User registered successfully: testuser_-211018462866632011@example.com
+2026-05-18 07:23:35,369 - app.api.routes.auth - INFO - User registered successfully: testuser_-211018462866632011@example.com
+2026-05-18 07:23:35,492 - app.api.middleware.logging - INFO - Request completed: POST /api/auth/register - Status: 201 - Duration: 2.953s
+2026-05-18 07:23:35,503 - app.api.middleware.logging - INFO - Request started: POST /api/auth/login
+2026-05-18 07:23:35,505 - app.db.database - ERROR - Database session error: [{'type': 'model_attributes_type', 'loc': ('body',), 'msg': 'Input should be a valid dictionary or object to extract fields from', 'input': b'username=testuser_-211018462866632011%40example.com&password=admin123', 'url': 'https://errors.pydantic.dev/2.6/v/model_attributes_type'}]
+Traceback (most recent call last):
+  File "/app/app/db/database.py", line 53, in get_db
+    yield session
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 291, in app
+    raise validation_error
+fastapi.exceptions.RequestValidationError: [{'type': 'model_attributes_type', 'loc': ('body',), 'msg': 'Input should be a valid dictionary or object to extract fields from', 'input': b'username=testuser_-211018462866632011%40example.com&password=admin123', 'url': 'https://errors.pydantic.dev/2.6/v/model_attributes_type'}]
+2026-05-18 07:23:35,513 - app.api.middleware.logging - INFO - Request completed: POST /api/auth/login - Status: 422 - Duration: 0.011s
+2026-05-18 07:24:04,515 - app.api.middleware.logging - INFO - Request started: POST /api/auth/register
+2026-05-18 07:24:04,517 - app.api.routes.auth - INFO - Registration attempt for email: testuser_-748774369045833359@example.com
+2026-05-18 07:24:07,088 - app.services.auth - INFO - User registered successfully: testuser_-748774369045833359@example.com
+2026-05-18 07:24:07,090 - app.api.routes.auth - INFO - User registered successfully: testuser_-748774369045833359@example.com
+2026-05-18 07:24:07,210 - app.api.middleware.logging - INFO - Request completed: POST /api/auth/register - Status: 201 - Duration: 2.695s
+2026-05-18 07:24:07,221 - app.api.middleware.logging - INFO - Request started: POST /api/auth/login
+2026-05-18 07:24:07,222 - app.api.routes.auth - INFO - Login attempt for email: testuser_-748774369045833359@example.com
+2026-05-18 07:24:08,364 - app.services.auth - INFO - User logged in successfully: testuser_-748774369045833359@example.com
+2026-05-18 07:24:08,365 - app.api.routes.auth - INFO - User logged in successfully: testuser_-748774369045833359@example.com
+2026-05-18 07:24:08,489 - app.api.middleware.logging - INFO - Request completed: POST /api/auth/login - Status: 200 - Duration: 1.268s
+2026-05-18 07:33:15,256 - app.api.middleware.logging - INFO - Request started: OPTIONS /api/auth/register
+2026-05-18 07:33:15,258 - app.api.middleware.logging - INFO - Request completed: OPTIONS /api/auth/register - Status: 200 - Duration: 0.002s
+2026-05-18 07:33:15,266 - app.api.middleware.logging - INFO - Request started: POST /api/auth/register
+2026-05-18 07:33:15,270 - app.api.routes.auth - INFO - Registration attempt for email: test@gmail.com
+2026-05-18 07:33:17,740 - app.services.auth - INFO - User registered successfully: test@gmail.com
+2026-05-18 07:33:17,743 - app.api.routes.auth - INFO - User registered successfully: test@gmail.com
+2026-05-18 07:33:17,898 - app.api.middleware.logging - INFO - Request completed: POST /api/auth/register - Status: 201 - Duration: 2.632s
+2026-05-18 07:33:17,957 - app.api.middleware.logging - INFO - Request started: OPTIONS /api/products
+2026-05-18 07:33:17,960 - app.api.middleware.logging - INFO - Request completed: OPTIONS /api/products - Status: 200 - Duration: 0.003s
+2026-05-18 07:33:17,964 - app.api.middleware.logging - INFO - Request started: OPTIONS /api/categories
+2026-05-18 07:33:17,965 - app.api.middleware.logging - INFO - Request completed: OPTIONS /api/categories - Status: 200 - Duration: 0.002s
+2026-05-18 07:33:17,969 - app.api.middleware.logging - INFO - Request started: GET /api/products
+2026-05-18 07:33:17,973 - app.api.middleware.logging - INFO - Request completed: GET /api/products - Status: 307 - Duration: 0.003s
+2026-05-18 07:33:17,975 - app.api.middleware.logging - INFO - Request started: GET /api/categories
+2026-05-18 07:33:17,977 - app.api.middleware.logging - INFO - Request completed: GET /api/categories - Status: 307 - Duration: 0.002s
+2026-05-18 07:33:17,982 - app.api.middleware.logging - INFO - Request started: OPTIONS /api/products/
+2026-05-18 07:33:17,983 - app.api.middleware.logging - INFO - Request completed: OPTIONS /api/products/ - Status: 200 - Duration: 0.002s
+2026-05-18 07:33:17,985 - app.api.middleware.logging - INFO - Request started: OPTIONS /api/categories/
+2026-05-18 07:33:17,989 - app.api.middleware.logging - INFO - Request completed: OPTIONS /api/categories/ - Status: 200 - Duration: 0.004s
+2026-05-18 07:33:17,992 - app.api.middleware.logging - INFO - Request started: GET /api/products/
+2026-05-18 07:33:17,998 - app.api.middleware.logging - INFO - Request started: GET /api/categories/
+2026-05-18 07:33:19,503 - app.api.middleware.logging - INFO - Request completed: GET /api/products/ - Status: 200 - Duration: 1.511s
+2026-05-18 07:33:19,664 - app.api.middleware.logging - INFO - Request completed: GET /api/categories/ - Status: 200 - Duration: 1.666s
+2026-05-18 07:33:21,856 - app.api.middleware.logging - INFO - Request started: OPTIONS /api/products
+2026-05-18 07:33:21,858 - app.api.middleware.logging - INFO - Request completed: OPTIONS /api/products - Status: 200 - Duration: 0.001s
+2026-05-18 07:33:21,864 - app.api.middleware.logging - INFO - Request started: GET /api/products
+2026-05-18 07:33:21,867 - app.api.middleware.logging - INFO - Request completed: GET /api/products - Status: 307 - Duration: 0.002s
+2026-05-18 07:33:21,873 - app.api.middleware.logging - INFO - Request started: OPTIONS /api/products/
+2026-05-18 07:33:21,875 - app.api.middleware.logging - INFO - Request completed: OPTIONS /api/products/ - Status: 200 - Duration: 0.001s
+2026-05-18 07:33:21,880 - app.api.middleware.logging - INFO - Request started: GET /api/products/
+2026-05-18 07:33:23,085 - app.api.middleware.logging - INFO - Request completed: GET /api/products/ - Status: 200 - Duration: 1.204s
+2026-05-18 07:35:03,994 - app.api.middleware.logging - INFO - Request started: POST /api/auth/register
+2026-05-18 07:35:03,998 - app.api.routes.auth - INFO - Registration attempt for email: testuser_1779089703@example.com
+2026-05-18 07:35:07,566 - app.services.auth - INFO - User registered successfully: testuser_1779089703@example.com
+2026-05-18 07:35:07,567 - app.api.routes.auth - INFO - User registered successfully: testuser_1779089703@example.com
+2026-05-18 07:35:07,690 - app.api.middleware.logging - INFO - Request completed: POST /api/auth/register - Status: 201 - Duration: 3.696s
+2026-05-18 07:35:07,761 - app.api.middleware.logging - INFO - Request started: GET /api/auth/me
+2026-05-18 07:35:08,795 - app.api.middleware.logging - INFO - Request completed: GET /api/auth/me - Status: 200 - Duration: 1.034s
+2026-05-18 07:35:08,811 - app.api.middleware.logging - INFO - Request started: POST /api/auth/login
+2026-05-18 07:35:08,814 - app.api.routes.auth - INFO - Login attempt for email: testuser_1779089703@example.com
+2026-05-18 07:35:09,952 - app.services.auth - INFO - User logged in successfully: testuser_1779089703@example.com
+2026-05-18 07:35:09,954 - app.api.routes.auth - INFO - User logged in successfully: testuser_1779089703@example.com
+2026-05-18 07:35:10,075 - app.api.middleware.logging - INFO - Request completed: POST /api/auth/login - Status: 200 - Duration: 1.264s
+2026-05-18 07:35:38,379 - app.api.middleware.logging - INFO - Request started: OPTIONS /api/auth/login
+2026-05-18 07:35:38,380 - app.api.middleware.logging - INFO - Request completed: OPTIONS /api/auth/login - Status: 400 - Duration: 0.001s
+2026-05-18 07:35:41,812 - app.api.middleware.logging - INFO - Request started: OPTIONS /api/auth/register
+2026-05-18 07:35:41,813 - app.api.middleware.logging - INFO - Request completed: OPTIONS /api/auth/register - Status: 400 - Duration: 0.002s
+2026-05-18 07:35:53,265 - app.api.middleware.logging - INFO - Request started: OPTIONS /api/auth/login
+2026-05-18 07:35:53,268 - app.api.middleware.logging - INFO - Request completed: OPTIONS /api/auth/login - Status: 400 - Duration: 0.004s
+2026-05-18 07:35:57,931 - app.api.middleware.logging - INFO - Request started: OPTIONS /api/auth/register
+2026-05-18 07:35:57,932 - app.api.middleware.logging - INFO - Request completed: OPTIONS /api/auth/register - Status: 400 - Duration: 0.001s
+2026-05-18 07:42:55,270 - app.api.middleware.logging - INFO - Request started: GET /api/products
+2026-05-18 07:42:55,274 - app.api.middleware.logging - INFO - Request completed: GET /api/products - Status: 307 - Duration: 0.004s
+2026-05-18 07:42:55,281 - app.api.middleware.logging - INFO - Request started: GET /api/products/
+2026-05-18 07:42:56,852 - app.api.middleware.logging - INFO - Request completed: GET /api/products/ - Status: 200 - Duration: 1.571s

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Auth Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #555;
+            margin-top: 30px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f9f9f9;
+            border-left: 4px solid #2196F3;
+        }
+        .success {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        .error {
+            color: #f44336;
+            font-weight: bold;
+        }
+        .info {
+            color: #2196F3;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .log {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 10px;
+        }
+        .log-entry {
+            margin: 5px 0;
+            padding: 5px;
+            border-left: 3px solid #4CAF50;
+            padding-left: 10px;
+        }
+        .log-error {
+            border-left-color: #f44336;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .form-group {
+            margin: 15px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Frontend Authentication Test Suite</h1>
+        <p class="info">This page tests the complete frontend authentication flow against the backend API.</p>
+    </div>
+
+    <div class="container">
+        <h2>1. Registration Test</h2>
+        <div class="test-section">
+            <div class="form-group">
+                <label>Name:</label>
+                <input type="text" id="regName" value="Test User" />
+            </div>
+            <div class="form-group">
+                <label>Email:</label>
+                <input type="email" id="regEmail" value="" />
+            </div>
+            <div class="form-group">
+                <label>Password:</label>
+                <input type="password" id="regPassword" value="admin123" />
+            </div>
+            <div class="form-group">
+                <label>Role:</label>
+                <select id="regRole" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                    <option value="user">User (Customer)</option>
+                    <option value="seller">Seller</option>
+                </select>
+            </div>
+            <button onclick="testRegistration()">Test Registration</button>
+            <div id="regResult" class="log"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>2. Login Test</h2>
+        <div class="test-section">
+            <div class="form-group">
+                <label>Email:</label>
+                <input type="email" id="loginEmail" value="" />
+            </div>
+            <div class="form-group">
+                <label>Password:</label>
+                <input type="password" id="loginPassword" value="admin123" />
+            </div>
+            <button onclick="testLogin()">Test Login</button>
+            <div id="loginResult" class="log"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>3. Get Current User Test</h2>
+        <div class="test-section">
+            <button onclick="testGetCurrentUser()">Test Get Current User</button>
+            <div id="userResult" class="log"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>4. Token Storage Test</h2>
+        <div class="test-section">
+            <button onclick="testTokenStorage()">Check Token Storage</button>
+            <div id="tokenResult" class="log"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>5. Complete Flow Test</h2>
+        <div class="test-section">
+            <button onclick="testCompleteFlow()">Run Complete Flow</button>
+            <div id="flowResult" class="log"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:8000/api';
+        let currentToken = null;
+        let currentUser = null;
+
+        // Generate random email
+        function generateEmail() {
+            const timestamp = Date.now();
+            return `testuser_${timestamp}@example.com`;
+        }
+
+        // Set initial email values
+        document.getElementById('regEmail').value = generateEmail();
+        document.getElementById('loginEmail').value = document.getElementById('regEmail').value;
+
+        function log(elementId, message, isError = false) {
+            const element = document.getElementById(elementId);
+            const entry = document.createElement('div');
+            entry.className = isError ? 'log-entry log-error' : 'log-entry';
+            entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            element.appendChild(entry);
+            element.scrollTop = element.scrollHeight;
+        }
+
+        function clearLog(elementId) {
+            document.getElementById(elementId).innerHTML = '';
+        }
+
+        async function testRegistration() {
+            clearLog('regResult');
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const role = document.getElementById('regRole').value;
+
+            log('regResult', '🚀 Starting registration test...');
+            log('regResult', `Name: ${name}`);
+            log('regResult', `Email: ${email}`);
+            log('regResult', `Password: ${password}`);
+            log('regResult', `Role: ${role}`);
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        password,
+                        role
+                    })
+                });
+
+                log('regResult', `Response Status: ${response.status}`);
+
+                const data = await response.json();
+                log('regResult', `Response: ${JSON.stringify(data, null, 2)}`);
+
+                if (response.ok) {
+                    log('regResult', '✅ Registration successful!');
+                    if (data.access_token) {
+                        currentToken = data.access_token;
+                        currentUser = data.user;
+                        log('regResult', `✅ Token received: ${data.access_token.substring(0, 50)}...`);
+                        log('regResult', `✅ User ID: ${data.user?.id}`);
+                        log('regResult', `✅ User Role: ${data.user?.role}`);
+                        
+                        // Update login form
+                        document.getElementById('loginEmail').value = email;
+                        document.getElementById('loginPassword').value = password;
+                    }
+                } else {
+                    log('regResult', `❌ Registration failed: ${data.detail || data.message || 'Unknown error'}`, true);
+                }
+            } catch (error) {
+                log('regResult', `❌ Error: ${error.message}`, true);
+            }
+        }
+
+        async function testLogin() {
+            clearLog('loginResult');
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            log('loginResult', '🚀 Starting login test...');
+            log('loginResult', `Email: ${email}`);
+            log('loginResult', `Password: ${password}`);
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email,
+                        password
+                    })
+                });
+
+                log('loginResult', `Response Status: ${response.status}`);
+
+                const data = await response.json();
+                log('loginResult', `Response: ${JSON.stringify(data, null, 2)}`);
+
+                if (response.ok) {
+                    log('loginResult', '✅ Login successful!');
+                    if (data.access_token) {
+                        currentToken = data.access_token;
+                        currentUser = data.user;
+                        log('loginResult', `✅ Token received: ${data.access_token.substring(0, 50)}...`);
+                        log('loginResult', `✅ User ID: ${data.user?.id}`);
+                        log('loginResult', `✅ User Role: ${data.user?.role}`);
+                    }
+                } else {
+                    log('loginResult', `❌ Login failed: ${data.detail || data.message || 'Unknown error'}`, true);
+                }
+            } catch (error) {
+                log('loginResult', `❌ Error: ${error.message}`, true);
+            }
+        }
+
+        async function testGetCurrentUser() {
+            clearLog('userResult');
+            
+            if (!currentToken) {
+                log('userResult', '❌ No token available. Please login first.', true);
+                return;
+            }
+
+            log('userResult', '🚀 Testing get current user...');
+            log('userResult', `Using token: ${currentToken.substring(0, 50)}...`);
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/me`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${currentToken}`,
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                log('userResult', `Response Status: ${response.status}`);
+
+                const data = await response.json();
+                log('userResult', `Response: ${JSON.stringify(data, null, 2)}`);
+
+                if (response.ok) {
+                    log('userResult', '✅ User data retrieved successfully!');
+                    log('userResult', `✅ User ID: ${data.id}`);
+                    log('userResult', `✅ Name: ${data.name}`);
+                    log('userResult', `✅ Email: ${data.email}`);
+                    log('userResult', `✅ Role: ${data.role}`);
+                } else {
+                    log('userResult', `❌ Failed to get user: ${data.detail || data.message || 'Unknown error'}`, true);
+                }
+            } catch (error) {
+                log('userResult', `❌ Error: ${error.message}`, true);
+            }
+        }
+
+        function testTokenStorage() {
+            clearLog('tokenResult');
+            log('tokenResult', '🚀 Testing token storage...');
+
+            // Check localStorage
+            const authStore = localStorage.getItem('auth-store');
+            if (authStore) {
+                log('tokenResult', '✅ Auth store found in localStorage');
+                try {
+                    const parsed = JSON.parse(authStore);
+                    log('tokenResult', `Auth Store: ${JSON.stringify(parsed, null, 2)}`);
+                    
+                    if (parsed.state?.token) {
+                        log('tokenResult', `✅ Token in storage: ${parsed.state.token.substring(0, 50)}...`);
+                    }
+                    if (parsed.state?.user) {
+                        log('tokenResult', `✅ User in storage: ${JSON.stringify(parsed.state.user, null, 2)}`);
+                    }
+                    if (parsed.state?.isAuthenticated) {
+                        log('tokenResult', '✅ User is authenticated');
+                    }
+                } catch (e) {
+                    log('tokenResult', `❌ Error parsing auth store: ${e.message}`, true);
+                }
+            } else {
+                log('tokenResult', '❌ No auth store found in localStorage', true);
+            }
+
+            // Check current token
+            if (currentToken) {
+                log('tokenResult', `✅ Current token in memory: ${currentToken.substring(0, 50)}...`);
+            } else {
+                log('tokenResult', '⚠️ No current token in memory');
+            }
+        }
+
+        async function testCompleteFlow() {
+            clearLog('flowResult');
+            log('flowResult', '🚀 Starting complete authentication flow test...');
+            log('flowResult', '');
+
+            // Step 1: Registration
+            log('flowResult', '📝 Step 1: Registration');
+            const email = generateEmail();
+            const password = 'admin123';
+            const name = 'Complete Flow Test User';
+            const role = 'user';
+
+            document.getElementById('regEmail').value = email;
+            document.getElementById('regName').value = name;
+            document.getElementById('regPassword').value = password;
+            document.getElementById('regRole').value = role;
+
+            try {
+                const regResponse = await fetch(`${API_BASE_URL}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password, role })
+                });
+
+                if (!regResponse.ok) {
+                    const error = await regResponse.json();
+                    throw new Error(`Registration failed: ${error.detail || error.message}`);
+                }
+
+                const regData = await regResponse.json();
+                log('flowResult', `✅ Registration successful - User ID: ${regData.user?.id}`);
+                currentToken = regData.access_token;
+                currentUser = regData.user;
+                log('flowResult', '');
+
+                // Step 2: Verify token storage
+                log('flowResult', '💾 Step 2: Verify Token Storage');
+                log('flowResult', `✅ Token stored: ${currentToken.substring(0, 50)}...`);
+                log('flowResult', '');
+
+                // Step 3: Get current user
+                log('flowResult', '👤 Step 3: Get Current User');
+                const userResponse = await fetch(`${API_BASE_URL}/auth/me`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${currentToken}`,
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                if (!userResponse.ok) {
+                    const error = await userResponse.json();
+                    throw new Error(`Get user failed: ${error.detail || error.message}`);
+                }
+
+                const userData = await userResponse.json();
+                log('flowResult', `✅ User profile loaded - Name: ${userData.name}, Role: ${userData.role}`);
+                log('flowResult', '');
+
+                // Step 4: Test login with same credentials
+                log('flowResult', '🔐 Step 4: Test Login');
+                const loginResponse = await fetch(`${API_BASE_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                if (!loginResponse.ok) {
+                    const error = await loginResponse.json();
+                    throw new Error(`Login failed: ${error.detail || error.message}`);
+                }
+
+                const loginData = await loginResponse.json();
+                log('flowResult', `✅ Login successful - Token: ${loginData.access_token.substring(0, 50)}...`);
+                log('flowResult', '');
+
+                // Final summary
+                log('flowResult', '🎉 ========================================');
+                log('flowResult', '🎉 COMPLETE FLOW TEST PASSED!');
+                log('flowResult', '🎉 ========================================');
+                log('flowResult', '✅ Registration: SUCCESS');
+                log('flowResult', '✅ Token Storage: SUCCESS');
+                log('flowResult', '✅ Get Current User: SUCCESS');
+                log('flowResult', '✅ Login: SUCCESS');
+                log('flowResult', '✅ JWT Generation: SUCCESS');
+                log('flowResult', '✅ Password Verification: SUCCESS');
+
+            } catch (error) {
+                log('flowResult', '', true);
+                log('flowResult', `❌ FLOW TEST FAILED: ${error.message}`, true);
+            }
+        }
+    </script>
+</body>
+</html>
